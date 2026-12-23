@@ -16,10 +16,10 @@ CREATE TABLE events (
 CREATE TABLE seats (
     seat_id SERIAL PRIMARY KEY,
     event_id INT NOT NULL REFERENCES events(event_id),
-    seat_number VARCHAR(10) NOT NULL,
+    seat_number VARCHAR(20) NOT NULL,
     price DECIMAL(10,2) NOT NULL CHECK (price >= 0),
     status VARCHAR(20) NOT NULL DEFAULT 'available'
-        CHECK (status IN ('available', 'booked')),
+        CHECK (status IN ('available','reserved','booked')),
     UNIQUE (event_id, seat_number)
 );
 
